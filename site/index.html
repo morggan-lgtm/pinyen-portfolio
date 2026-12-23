@@ -803,7 +803,8 @@ function projectPlate(media){
 }
 function workMedia(p){
   const images=p.gallery.filter(m=>m.src);
-  if(p.cover.src)images.splice(Math.max(0,p.coverPosition||0),0,p.cover);
+  const hasGalleryCopy=images.some(m=>m.kind!=="video" && m.src===p.cover.src);
+  if(p.cover.src && !hasGalleryCopy)images.splice(Math.max(0,p.coverPosition||0),0,p.cover);
   return images;
 }
 function usesNoteBoard(p){
